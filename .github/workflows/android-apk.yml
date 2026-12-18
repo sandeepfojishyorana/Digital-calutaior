@@ -80,7 +80,7 @@ jobs:
           fi
 
       - name: 10. Upload Debug APK Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Digital-Calculator-Pro-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk

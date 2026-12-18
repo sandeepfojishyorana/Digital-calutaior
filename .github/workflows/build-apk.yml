@@ -67,7 +67,7 @@ jobs:
           ./gradlew assembleDebug --stacktrace
 
       - name: Upload Debug APK Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Digital-Calculator-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
@@ -106,7 +106,7 @@ jobs:
 
       - name: Upload Signed Release AAB & APK Artifacts
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_release == true }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Digital-Calculator-release-signed
           path: |
