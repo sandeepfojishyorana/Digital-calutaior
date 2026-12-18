@@ -1,0 +1,8 @@
+{
+  "name": "Digital Calculator Pro",
+  "description": "Precision 3D Neumorphic Digital Calculator with Scientific Engine, Saved Calculation History, Financial Calculators, Date & Age Tools, and Universal Unit & Live Currency Converters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

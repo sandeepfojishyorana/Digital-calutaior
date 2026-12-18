@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Update these URLs when deploying to your custom domain -->
+  <url>
+    <loc>https://ais-pre-jc6m3zrwufbvm7hnm645p7-528812909426.asia-east1.run.app/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ais-pre-jc6m3zrwufbvm7hnm645p7-528812909426.asia-east1.run.app/privacy.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>

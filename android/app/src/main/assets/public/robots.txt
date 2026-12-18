@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update this URL when deploying to your custom domain
+Sitemap: https://ais-pre-jc6m3zrwufbvm7hnm645p7-528812909426.asia-east1.run.app/sitemap.xml

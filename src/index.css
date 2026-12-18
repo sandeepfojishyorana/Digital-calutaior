@@ -1,0 +1,644 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --neu-bg: #eceef2;
+    --neu-surface: #f4f5f8;
+    --neu-btn: #ffffff;
+    --neu-btn-hover: #f9fafb;
+    --neu-btn-secondary: #e3e6ec;
+    --neu-shadow-light: rgba(255, 255, 255, 0.92);
+    --neu-shadow-dark: rgba(163, 174, 194, 0.45);
+    --neu-inset-light: rgba(255, 255, 255, 0.85);
+    --neu-inset-dark: rgba(163, 174, 194, 0.38);
+    --neu-border: rgba(255, 255, 255, 0.7);
+    --accent-orange: #ff6b00;
+    --accent-orange-hover: #f26200;
+    --accent-orange-shadow: rgba(255, 107, 0, 0.38);
+  }
+
+  .dark {
+    --neu-bg: #17191e;
+    --neu-surface: #1e2128;
+    --neu-btn: #252932;
+    --neu-btn-hover: #2c313c;
+    --neu-btn-secondary: #1b1e24;
+    --neu-shadow-light: rgba(48, 54, 68, 0.55);
+    --neu-shadow-dark: rgba(8, 9, 12, 0.85);
+    --neu-inset-light: rgba(45, 51, 64, 0.4);
+    --neu-inset-dark: rgba(6, 7, 10, 0.85);
+    --neu-border: rgba(255, 255, 255, 0.06);
+    --accent-orange: #ff730f;
+    --accent-orange-hover: #ff8126;
+    --accent-orange-shadow: rgba(255, 115, 15, 0.35);
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--neu-bg);
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    background-color: var(--neu-bg);
+    background-image: 
+      radial-gradient(circle at 10% 15%, rgba(255, 107, 0, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 90% 85%, rgba(59, 130, 246, 0.07) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 60%);
+    background-attachment: fixed;
+    color: #111827;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .dark body {
+    background-color: var(--neu-bg);
+    background-image: 
+      radial-gradient(circle at 10% 15%, rgba(255, 115, 15, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 90% 85%, rgba(59, 130, 246, 0.09) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.06) 0%, transparent 60%);
+    background-attachment: fixed;
+    color: #f3f4f6;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Neumorphic Elevation Surfaces */
+.neu-surface {
+  background-color: var(--neu-surface);
+  box-shadow:
+    8px 8px 18px var(--neu-shadow-dark),
+    -8px -8px 18px var(--neu-shadow-light);
+  border: 1px solid var(--neu-border);
+}
+
+.neu-card {
+  background-color: var(--neu-surface);
+  box-shadow:
+    6px 6px 14px var(--neu-shadow-dark),
+    -6px -6px 14px var(--neu-shadow-light);
+  border: 1px solid var(--neu-border);
+}
+
+.neu-inset {
+  background-color: var(--neu-bg);
+  box-shadow:
+    inset 4px 4px 10px var(--neu-inset-dark),
+    inset -4px -4px 10px var(--neu-inset-light);
+}
+
+/* 3D Neumorphic Tactile Keys */
+.neu-key {
+  background: var(--neu-btn);
+  box-shadow:
+    5px 5px 11px var(--neu-shadow-dark),
+    -4px -4px 10px var(--neu-shadow-light),
+    inset 0 1px 1px var(--neu-shadow-light);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 110ms ease, background-color 110ms ease;
+}
+
+.neu-key:hover {
+  background: var(--neu-btn-hover);
+}
+
+.neu-key:active,
+.neu-key[data-pressed="true"] {
+  transform: scale(0.94);
+  box-shadow:
+    inset 3px 3px 7px var(--neu-inset-dark),
+    inset -3px -3px 7px var(--neu-inset-light);
+}
+
+.neu-key-secondary {
+  background: var(--neu-btn-secondary);
+  box-shadow:
+    4px 4px 9px var(--neu-shadow-dark),
+    -4px -4px 9px var(--neu-shadow-light),
+    inset 0 1px 1px var(--neu-shadow-light);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 110ms ease, background-color 110ms ease;
+}
+
+.neu-key-secondary:active {
+  transform: scale(0.94);
+  box-shadow:
+    inset 3px 3px 6px var(--neu-inset-dark),
+    inset -3px -3px 6px var(--neu-inset-light);
+}
+
+.neu-key-orange {
+  background: linear-gradient(145deg, #ff7a1a, #f25e00);
+  box-shadow:
+    5px 6px 14px var(--accent-orange-shadow),
+    -3px -3px 8px var(--neu-shadow-light),
+    inset 0 1px 2px rgba(255, 255, 255, 0.38);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 110ms ease;
+}
+
+.neu-key-orange:hover {
+  background: linear-gradient(145deg, #ff852d, #fa6400);
+}
+
+.neu-key-orange:active {
+  transform: scale(0.94);
+  box-shadow:
+    inset 3px 3px 8px rgba(138, 46, 0, 0.55),
+    0 2px 6px var(--accent-orange-shadow);
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neu-key,
+  .neu-key-secondary,
+  .neu-key-orange {
+    transition: none;
+  }
+}
+
+/* 3D Rainbow (इंद्रधनुष) Chromatic Spatial Animations */
+@keyframes rainbowAuroraSlow {
+  0% {
+    transform: rotate(0deg) scale(1.02);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.15);
+  }
+  100% {
+    transform: rotate(360deg) scale(1.02);
+  }
+}
+
+@keyframes rainbowOrbFloat1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(30px, -45px, 40px) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-35px, 25px, -30px) scale(0.94);
+  }
+}
+
+@keyframes rainbowOrbFloat2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-40px, 35px, -25px) scale(1.1);
+  }
+  66% {
+    transform: translate3d(30px, -30px, 35px) scale(0.92);
+  }
+}
+
+@keyframes rainbowOrbFloat3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(25px, 35px, 20px) scale(1.05);
+  }
+}
+
+.animate-rainbow-aurora {
+  animation: rainbowAuroraSlow 38s linear infinite;
+}
+
+.animate-rainbow-orb-1 {
+  animation: rainbowOrbFloat1 18s ease-in-out infinite;
+}
+
+.animate-rainbow-orb-2 {
+  animation: rainbowOrbFloat2 22s ease-in-out infinite;
+}
+
+.animate-rainbow-orb-3 {
+  animation: rainbowOrbFloat3 16s ease-in-out infinite;
+}
+
+/* 3D Sphere Specular Lighting */
+.rainbow-sphere-3d {
+  border-radius: 50%;
+  box-shadow:
+    inset -15px -15px 35px rgba(0, 0, 0, 0.45),
+    inset 15px 15px 35px rgba(255, 255, 255, 0.75),
+    0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.dark .rainbow-sphere-3d {
+  box-shadow:
+    inset -15px -15px 35px rgba(0, 0, 0, 0.7),
+    inset 15px 15px 35px rgba(255, 255, 255, 0.5),
+    0 25px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Translucent Frosted Glass & Specular Chromatics when 3D Rainbow Theme is active */
+html.rainbow-active,
+body.rainbow-active {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html.rainbow-active .neu-surface,
+html.rainbow-active .neu-card {
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  background-color: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+}
+
+html.dark.rainbow-active .neu-surface,
+html.dark.rainbow-active .neu-card {
+  background-color: rgba(20, 23, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+html.rainbow-active .neu-inset {
+  background-color: rgba(255, 255, 255, 0.52);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+html.dark.rainbow-active .neu-inset {
+  background-color: rgba(12, 14, 20, 0.65);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.rainbow-glass-chassis {
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  background-color: rgba(255, 255, 255, 0.42) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+}
+
+.dark .rainbow-glass-chassis {
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  background-color: rgba(18, 21, 28, 0.6) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+}
+
+.rainbow-glass-display {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(255, 255, 255, 0.6) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.06),
+    0 4px 20px rgba(255, 255, 255, 0.4) !important;
+}
+
+.dark .rainbow-glass-display {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background-color: rgba(10, 12, 16, 0.68) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 2px 12px rgba(0, 0, 0, 0.5),
+    0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+.rainbow-glass-key {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
+  color: #0f172a !important;
+  transition: transform 120ms ease, background-color 150ms ease;
+}
+
+.rainbow-glass-key:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+.dark .rainbow-glass-key {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+  transition: transform 120ms ease, background-color 150ms ease;
+}
+
+.dark .rainbow-glass-key:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+.rainbow-glass-secondary {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.52) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.06),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85) !important;
+  color: #1e293b !important;
+  transition: transform 120ms ease;
+}
+
+.rainbow-glass-secondary:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.75) !important;
+}
+
+.dark .rainbow-glass-secondary {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2) !important;
+  color: #f1f5f9 !important;
+  transition: transform 120ms ease;
+}
+
+.dark .rainbow-glass-secondary:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+.rainbow-glass-operator {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(135deg, #ff8c00 0%, #ff3d00 50%, #d500f9 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow:
+    0 8px 25px rgba(255, 87, 34, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  transition: transform 120ms ease, filter 150ms ease;
+}
+
+.rainbow-glass-operator:active {
+  transform: scale(0.95);
+  filter: brightness(1.15);
+}
+
+.rainbow-glass-equals {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(135deg, #ff1744 0%, #ff9100 35%, #ffd600 70%, #00e676 100%) !important;
+  border: 2px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow:
+    0 12px 35px rgba(255, 23, 68, 0.5),
+    inset 0 1px 3px rgba(255, 255, 255, 0.9) !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  transition: transform 120ms ease, filter 150ms ease;
+}
+
+.rainbow-glass-equals:active {
+  transform: scale(0.95);
+  filter: brightness(1.15);
+}
+
+/* ============================================================================
+ * Interactive 3D Rainbow Click / Touch Colorization (Tools, Numbers, Screen)
+ * Active ONLY when html.rainbow-active is applied
+ * ============================================================================ */
+
+@keyframes rainbowTouchBloom {
+  0% {
+    transform: translate(-50%, -50%) scale(0.18) rotate(0deg);
+    opacity: 0.92;
+  }
+  55% {
+    transform: translate(-50%, -50%) scale(1.05) rotate(90deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.45) rotate(160deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rainbowTouchRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes rainbowTouchSpark {
+  0% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate3d(var(--tx, 24px), var(--ty, -24px), 0) scale(0.15);
+    opacity: 0;
+  }
+}
+
+.rainbow-touch-anchor {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.rainbow-touch-bloom {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  border-radius: 9999px;
+  filter: blur(12px);
+  animation: rainbowTouchBloom 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.rainbow-touch-ring {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: rainbowTouchRing 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.rainbow-touch-spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  animation: rainbowTouchSpark 660ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Hover / focus vibrancy for tools & keys in 3D Rainbow mode */
+html.rainbow-active button:not(:disabled):hover,
+html.rainbow-active [role="button"]:hover {
+  border-color: rgba(255, 255, 255, 0.78);
+}
+
+/* Clicked / tapped tool, number, or button lights up in vivid 3D rainbow colors */
+html.rainbow-active [data-rainbow-lit] {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
+  border-color: rgba(255, 255, 255, 0.92) !important;
+  transform: scale(0.96);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, filter 200ms ease;
+}
+
+html.rainbow-active [data-rainbow-lit] :where(span, p, h1, h2, h3, h4, strong, small),
+html.rainbow-active [data-rainbow-lit] > svg,
+html.rainbow-active [data-rainbow-lit] > div:not(.rounded-full),
+html.rainbow-active [data-rainbow-lit] > div:not(.rounded-full) > svg {
+  color: #ffffff !important;
+}
+
+html.rainbow-active [data-rainbow-lit] > .rounded-full {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6), 0 6px 18px rgba(0, 0, 0, 0.28);
+  transform: scale(1.08);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+}
+
+html.rainbow-active [data-rainbow-lit="1"] {
+  background: linear-gradient(135deg, #ff1744 0%, #ff6d00 50%, #ffab00 100%) !important;
+  box-shadow: 0 0 24px rgba(255, 61, 0, 0.72), inset 0 1px 2px rgba(255, 255, 255, 0.7) !important;
+}
+
+html.rainbow-active [data-rainbow-lit="2"] {
+  background: linear-gradient(135deg, #7c4dff 0%, #d500f9 52%, #f50057 100%) !important;
+  box-shadow: 0 0 24px rgba(213, 0, 249, 0.68), inset 0 1px 2px rgba(255, 255, 255, 0.7) !important;
+}
+
+html.rainbow-active [data-rainbow-lit="3"] {
+  background: linear-gradient(135deg, #00b0ff 0%, #2979ff 50%, #651fff 100%) !important;
+  box-shadow: 0 0 24px rgba(41, 121, 255, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.7) !important;
+}
+
+html.rainbow-active [data-rainbow-lit="4"] {
+  background: linear-gradient(135deg, #00c853 0%, #00bfa5 50%, #00b0ff 100%) !important;
+  box-shadow: 0 0 24px rgba(0, 200, 83, 0.68), inset 0 1px 2px rgba(255, 255, 255, 0.7) !important;
+}
+
+html.rainbow-active [data-rainbow-lit="5"] {
+  background: linear-gradient(135deg, #f50057 0%, #ff5252 50%, #ff9100 100%) !important;
+  box-shadow: 0 0 24px rgba(245, 0, 87, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.7) !important;
+}
+
+html.rainbow-active [data-rainbow-lit="6"] {
+  background: linear-gradient(135deg, #ff1744 0%, #ff9100 28%, #00c853 56%, #00b0ff 80%, #7c4dff 100%) !important;
+  box-shadow: 0 0 26px rgba(0, 176, 255, 0.68), 0 0 18px rgba(255, 23, 68, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.75) !important;
+}
+
+html.rainbow-active [data-rainbow-lit="7"] {
+  background: linear-gradient(135deg, #6200ea 0%, #2962ff 50%, #00bfa5 100%) !important;
+  box-shadow: 0 0 24px rgba(98, 0, 234, 0.68), inset 0 1px 2px rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Clicked / tapped display screen, card, or input gets a vivid rainbow border glow */
+html.rainbow-active [data-rainbow-surface] {
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+
+html.rainbow-active [data-rainbow-surface="1"] {
+  border-color: #ff6d00 !important;
+  box-shadow: 0 0 0 2px rgba(255, 109, 0, 0.55), 0 0 28px rgba(255, 23, 68, 0.45) !important;
+}
+html.rainbow-active [data-rainbow-surface="2"] {
+  border-color: #d500f9 !important;
+  box-shadow: 0 0 0 2px rgba(213, 0, 249, 0.55), 0 0 28px rgba(245, 0, 87, 0.45) !important;
+}
+html.rainbow-active [data-rainbow-surface="3"] {
+  border-color: #00b0ff !important;
+  box-shadow: 0 0 0 2px rgba(0, 176, 255, 0.55), 0 0 28px rgba(41, 121, 255, 0.45) !important;
+}
+html.rainbow-active [data-rainbow-surface="4"] {
+  border-color: #00e676 !important;
+  box-shadow: 0 0 0 2px rgba(0, 230, 118, 0.55), 0 0 28px rgba(0, 191, 165, 0.45) !important;
+}
+html.rainbow-active [data-rainbow-surface="5"] {
+  border-color: #f50057 !important;
+  box-shadow: 0 0 0 2px rgba(245, 0, 87, 0.55), 0 0 28px rgba(255, 145, 0, 0.45) !important;
+}
+html.rainbow-active [data-rainbow-surface="6"] {
+  border-color: #ffea00 !important;
+  box-shadow: 0 0 0 2px rgba(255, 234, 0, 0.6), 0 0 30px rgba(0, 229, 255, 0.48) !important;
+}
+html.rainbow-active [data-rainbow-surface="7"] {
+  border-color: #7c4dff !important;
+  box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.55), 0 0 28px rgba(0, 229, 255, 0.45) !important;
+}
+
+/* Active navigation tool highlight in 3D Rainbow mode */
+html.rainbow-active [aria-current="page"] {
+  background: linear-gradient(135deg, rgba(255, 23, 68, 0.16), rgba(255, 145, 0, 0.16), rgba(0, 176, 255, 0.16), rgba(124, 77, 255, 0.16));
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-touch-bloom,
+  .rainbow-touch-ring,
+  .rainbow-touch-spark {
+    animation-duration: 1ms;
+  }
+}
+
+/* Rule 89: Accessible keyboard focus indicators (hidden on mouse click) */
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+
+.dark :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: #fb923c;
+}
